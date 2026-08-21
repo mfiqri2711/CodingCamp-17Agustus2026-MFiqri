@@ -1,0 +1,706 @@
+/* Expense & Budget Visualizer — Styles */
+
+/* ============================================================
+   1. Reset & Base
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f5f6fa;
+  color: #2d3436;
+  line-height: 1.5;
+  min-height: 100vh;
+  /* Leave room at the top for the sticky header */
+  padding-top: 80px;
+}
+
+/* ============================================================
+   2. Error Banner  (#error-banner)
+      Stacks dismissible messages at the top of the viewport,
+      above everything including the sticky header.
+   ============================================================ */
+
+#error-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Empty banner takes no space */
+}
+
+/* Individual banner message injected by JS */
+.banner-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: #d63031;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.banner-message.banner-info {
+  background-color: #0984e3;
+}
+
+.banner-message.banner-warning {
+  background-color: #e17055;
+}
+
+.banner-message-text {
+  flex: 1;
+}
+
+.banner-dismiss,
+.btn-dismiss {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.banner-dismiss:hover,
+.banner-dismiss:focus-visible,
+.btn-dismiss:hover,
+.btn-dismiss:focus-visible {
+  opacity: 1;
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   3. Page Header & Balance Display  (#app-header, #balance-display)
+      Sticky so it stays visible at every viewport width.
+   ============================================================ */
+
+#app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #2d3436;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  /* Stretch across the full viewport */
+  min-width: 320px;
+}
+
+#app-header h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#balance-display {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #00cec9;
+  white-space: nowrap;
+  min-width: 100px;
+  text-align: right;
+}
+
+/* Fallback indicator shown when render throws */
+#balance-display.error-state {
+  color: #fdcb6e;
+  font-size: 1.25rem;
+}
+
+/* ============================================================
+   4. Main Layout  (#app-main)
+   ============================================================ */
+
+#app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Section headings */
+#app-main section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+#app-main h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #636e72;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   5. Input Form  (#transaction-form)
+   ============================================================ */
+
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #2d3436;
+}
+
+.form-group input,
+.form-group select {
+  padding: 8px 12px;
+  border: 1.5px solid #dfe6e9;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  color: #2d3436;
+  background-color: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #0984e3;
+  box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.18);
+}
+
+/* Highlight field in error state */
+.form-group input.field-error,
+.form-group select.field-error {
+  border-color: #d63031;
+  box-shadow: 0 0 0 3px rgba(214, 48, 49, 0.15);
+}
+
+#btn-add {
+  align-self: flex-start;
+  padding: 10px 24px;
+  background-color: #0984e3;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#btn-add:hover {
+  background-color: #0773c5;
+}
+
+#btn-add:active {
+  transform: scale(0.97);
+}
+
+#btn-add:focus-visible {
+  outline: 3px solid rgba(9, 132, 227, 0.45);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   6. Inline Error Messages  (.inline-error / #error-name etc.)
+      Hidden by default; JS removes the `hidden` attribute to show.
+   ============================================================ */
+
+.inline-error {
+  display: none;         /* Hidden until JS removes `hidden` attr */
+  font-size: 0.8125rem;
+  color: #d63031;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* When `hidden` attribute is absent the browser makes it visible;
+   we also need the display rule to activate, so we target both: */
+.inline-error:not([hidden]) {
+  display: block;
+}
+
+/* ============================================================
+   7. Transaction List  (#transaction-list-container, #transaction-list)
+   ============================================================ */
+
+#transaction-list-container {
+  height: 360px;           /* Fixed height — never expands the page */
+  overflow-y: auto;
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+/* Custom scrollbar (WebKit) */
+#transaction-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+#transaction-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+#transaction-list-container::-webkit-scrollbar-thumb {
+  background-color: #b2bec3;
+  border-radius: 3px;
+}
+
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Individual transaction entry */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.1s ease;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list li:hover {
+  background-color: #f8f9fa;
+}
+
+/* Item name — truncated with ellipsis */
+.transaction-name,
+.tx-name {
+  flex: 1;
+  min-width: 0;           /* Required for text-overflow to work in flex */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9375rem;
+  color: #2d3436;
+}
+
+/* Formatted amount */
+.transaction-amount,
+.tx-amount {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #2d3436;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   8. Category Badges
+      .tx-category   — base class set by JS on each transaction row
+      .badge-food / .badge-transport / .badge-fun — per-category colour classes
+      .badge          — utility alias
+   ============================================================ */
+
+/* Base badge style */
+.tx-category,
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #b2bec3; /* fallback for unknown categories */
+  color: #2d3436;
+}
+
+.badge-food {
+  background-color: #55efc4;
+  color: #00664f;
+}
+
+.badge-transport {
+  background-color: #74b9ff;
+  color: #0043a3;
+}
+
+.badge-fun {
+  background-color: #fd79a8;
+  color: #7b0039;
+}
+
+/* ============================================================
+   9. Delete Button  (.btn-delete)
+   ============================================================ */
+
+.btn-delete {
+  background: none;
+  border: 1.5px solid #dfe6e9;
+  border-radius: 4px;
+  color: #b2bec3;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-delete:hover {
+  color: #d63031;
+  border-color: #d63031;
+  background-color: rgba(214, 48, 49, 0.06);
+}
+
+.btn-delete:focus-visible {
+  outline: 3px solid rgba(214, 48, 49, 0.35);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   10. Placeholder and Error States in the List
+   ============================================================ */
+
+#transaction-list .placeholder,
+#transaction-list .error-msg {
+  justify-content: center;
+  padding: 40px 16px;
+  font-size: 0.9375rem;
+  color: #b2bec3;
+  border-bottom: none;
+  text-align: center;
+  cursor: default;
+}
+
+#transaction-list .error-msg {
+  color: #d63031;
+}
+
+/* ============================================================
+   11. Pagination Controls  (#pagination-controls)
+   ============================================================ */
+
+#pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: #636e72;
+}
+
+#pagination-controls button {
+  padding: 6px 14px;
+  border: 1.5px solid #dfe6e9;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #2d3436;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#pagination-controls button:hover:not(:disabled) {
+  background-color: #f0f4f8;
+  border-color: #0984e3;
+}
+
+#pagination-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#pagination-controls button:focus-visible {
+  outline: 3px solid rgba(9, 132, 227, 0.35);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   12. Chart Section  (#chart-container, #chart-placeholder)
+   ============================================================ */
+
+#chart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+#category-chart {
+  max-width: 100%;
+  max-height: 360px;
+}
+
+/* Placeholder shown when no spending data exists */
+/* JS controls visibility via the `hidden` attribute (hidden / not-hidden).
+   Default display is none; shown when JS removes `hidden`. */
+#chart-placeholder {
+  display: none;
+  text-align: center;
+  color: #b2bec3;
+  font-size: 0.9375rem;
+  padding: 48px 16px;
+}
+
+#chart-placeholder:not([hidden]) {
+  display: block;
+}
+
+/* Also support class-based toggle (.visible) for flexibility */
+#chart-placeholder.visible {
+  display: block;
+}
+
+/* Message shown when Chart.js CDN fails to load */
+#chart-unavailable {
+  display: none;
+  text-align: center;
+  color: #e17055;
+  font-size: 0.9375rem;
+  padding: 48px 16px;
+}
+
+#chart-unavailable:not([hidden]) {
+  display: block;
+}
+
+#chart-unavailable.visible {
+  display: block;
+}
+
+/* ============================================================
+   13. Utility Classes
+   ============================================================ */
+
+/* Screen-reader only — visually hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   14. Responsive Breakpoints
+       Requirements: 7.2, 7.6
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Desktop  (≥ 1024px)
+   Two-column layout:
+     Left  column — form + transaction list (flex-column)
+     Right column — chart
+   ---------------------------------------------------------- */
+@media (min-width: 1024px) {
+  #app-main {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "form  chart"
+      "list  chart";
+    gap: 24px;
+    align-items: start;
+  }
+
+  #form-section {
+    grid-area: form;
+  }
+
+  #list-section {
+    grid-area: list;
+  }
+
+  #chart-section {
+    grid-area: chart;
+    /* Stick within the grid row span so the chart stays alongside */
+    position: sticky;
+    top: 80px; /* clear the sticky header (64px) + a little breathing room */
+  }
+
+  #transaction-list-container {
+    height: 400px;
+  }
+}
+
+/* ----------------------------------------------------------
+   Tablet  (768px – 1023px)
+   Single-column, stacked layout.
+   Content is constrained to a comfortable reading width.
+   ---------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #app-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+
+  #transaction-list-container {
+    height: 320px;
+  }
+
+  #chart-container {
+    min-height: 300px;
+  }
+
+  #category-chart {
+    max-height: 320px;
+  }
+}
+
+/* ----------------------------------------------------------
+   Mobile  (320px – 767px)
+   Full single-column layout.
+   All interactive controls fit within the viewport;
+   no horizontal scrolling at any width ≥ 320px.
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Reduce body top padding to match the slightly thinner header */
+  body {
+    padding-top: 72px;
+  }
+
+  /* Tighten header padding and shrink text to avoid overflow */
+  #app-header {
+    padding: 0 14px;
+    height: 56px;
+  }
+
+  #app-header h1 {
+    font-size: 0.9375rem;
+    max-width: 55%;  /* ensure balance has room on the right */
+  }
+
+  #balance-display {
+    font-size: 1.125rem;
+    min-width: 0;
+  }
+
+  /* Single-column main area */
+  #app-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 12px 40px;
+  }
+
+  /* Tighten section cards */
+  #app-main section {
+    padding: 16px 14px;
+    border-radius: 6px;
+  }
+
+  /* Full-width form inputs so nothing clips */
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    font-size: 1rem; /* 16px prevents iOS auto-zoom */
+  }
+
+  /* Submit button stretches full width for easy tap target */
+  #btn-add {
+    align-self: stretch;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  /* Shorter list container to leave room for the chart below */
+  #transaction-list-container {
+    height: 260px;
+  }
+
+  /* Tighten transaction row spacing */
+  #transaction-list li {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .transaction-name,
+  .tx-name {
+    font-size: 0.875rem;
+  }
+
+  .transaction-amount,
+  .tx-amount {
+    font-size: 0.875rem;
+  }
+
+  /* Slightly smaller badges */
+  .tx-category,
+  .badge {
+    font-size: 0.6875rem;
+    padding: 2px 7px;
+  }
+
+  /* Delete button — generous tap target */
+  .btn-delete {
+    padding: 6px 10px;
+    font-size: 0.9375rem;
+  }
+
+  /* Wrap pagination buttons if viewport is very narrow */
+  #pagination-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #pagination-controls button {
+    padding: 8px 14px;
+    font-size: 0.9375rem;
+  }
+
+  /* Chart takes natural height; cap to avoid excessive scrolling */
+  #chart-container {
+    min-height: 240px;
+  }
+
+  #category-chart {
+    max-height: 280px;
+  }
+}
